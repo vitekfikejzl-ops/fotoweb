@@ -1,9 +1,5 @@
-<!doctype html>
-<html lang="cs">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;background:#fff;color:#000}img{max-width:100%}[hidden]{display:none!important}</style>
+<!doctype html><html lang="cs"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+
 <title>Vít Fikejzl Fotografie</title>
 <style>
 /* Layout: kontaktní arch – úzké záhlaví, galerie jako sloupcový „negativ“ s čísly políček pod každou fotkou */
@@ -124,6 +120,15 @@ dialog img { display: block; width: auto; height: auto; max-width: min(1100px, 9
 .lb-nav { display: flex; gap: 8px; }
 .lb-nav button { font-family: var(--mono); background: transparent; color: #e6e9e5; border: 1px solid #4a5450; border-radius: 3px; padding: 6px 12px; cursor: pointer; }
 .lb-nav button:hover { border-color: #e6e9e5; }
+dialog { max-height: 100dvh; }
+dialog img { max-height: calc(100dvh - 110px); }
+@media (orientation: landscape) and (max-height: 560px) {
+  dialog[open] { display: flex; align-items: center; gap: 14px; max-width: 98vw; overflow: hidden; }
+  dialog img { max-height: 94dvh; max-width: calc(98vw - 150px); }
+  .lb-bar { min-width: 0; width: 136px; padding-top: 0; }
+  .lb-bar .lb-nav { justify-self: start; flex-wrap: wrap; }
+  .lb-bar h3 { font-size: .95rem; }
+}
 
 @media (max-width: 760px) {
   .hero, .about, .contact { grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -141,7 +146,8 @@ dialog img { display: block; width: auto; height: auto; max-width: min(1100px, 9
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
-</head><body><div class="wrap">
+</head><body>
+<div class="wrap">
   <header class="top">
     <a class="brand" href="#" aria-label="Vít Fikejzl, na začátek stránky"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="48" height="48" aria-hidden="true"><polygon points="11.5,42 11.5,11.5 42,11.5 42,16.5 16.5,16.5 16.5,42" fill="#1D1F22"/><polygon points="188.5,42 188.5,11.5 158,11.5 158,16.5 183.5,16.5 183.5,42" fill="#1D1F22"/><polygon points="11.5,158 11.5,188.5 42,188.5 42,183.5 16.5,183.5 16.5,158" fill="#1D1F22"/><polygon points="188.5,158 188.5,188.5 158,188.5 158,183.5 183.5,183.5 183.5,158" fill="#1D1F22"/><polygon points="33.93,50 50.11,50 93,123.97 93,50 107,50 107,157 95.96,157" fill="#1D1F22"/><polygon points="93,50 160.1,50 152,64 93,64" fill="#1D1F22"/><polygon points="93,93 138.1,93 130,107 93,107" fill="#1D1F22"/><circle cx="150" cy="150" r="7" fill="#D9402B"/></svg></a>
     <nav aria-label="Hlavní">
@@ -166,6 +172,7 @@ dialog img { display: block; width: auto; height: auto; max-width: min(1100px, 9
         <h2 id="gal-h" data-i18n="galH">Galerie</h2>
       </div>
       <div class="filters" id="mainFilters" role="group" aria-label="Filtrovat podle tématu">
+        <button type="button" data-f="pf" aria-pressed="false">PF 2027</button>
         <button type="button" data-f="hory" data-i18n="f_hory" aria-pressed="false">Hory</button>
         <button type="button" data-f="mesta" data-i18n="f_mesta" aria-pressed="false">Města</button>
         <button type="button" data-f="krajina" data-i18n="f_krajina" aria-pressed="false">Krajina</button>
@@ -240,7 +247,7 @@ dialog img { display: block; width: auto; height: auto; max-width: min(1100px, 9
 
 <script>
 // ===== jazyk (CZ / EN) =====
-const TITLE_EN = {"Sluneční metař": "Sun Sweeper", "Letíme do mlhy": "Flying into the Fog", "Náplavka": "Riverbank", "Obilí": "Grain", "Z železničního hřbitova": "From the Railway Graveyard", "Červená": "Red", "Skleničky": "Glasses", "Dívka z Boquerie": "Girl from La Boqueria", "Maják v Sučuraji": "Lighthouse in Sućuraj", "Benátky, z kampanily svatého Marka": "Venice, from St Mark's Campanile", "Benátky I": "Venice I", "Jindřichův Hradec, zámek": "Jindřichův Hradec, Château", "Ze Štvanice": "From Štvanice Island", "Tulipán": "Tulip", "Slamák I": "Straw Hat I", "Zátiší s berlemi I": "Still Life with Crutches I", "Zátiší s berlemi II": "Still Life with Crutches II", "Nad Strážným": "Above Strážný", "Cestou na Chleb I": "On the Way to Chleb I", "Cestou na Chleb II": "On the Way to Chleb II", "Cestou na Chleb III": "On the Way to Chleb III", "Z Chlebu": "From Chleb", "Dívka s bublifukem": "Girl with Soap Bubbles", "Pohled z Watles": "View from Watles", "Praha - hlavní nádraží": "Prague – Main Station", "Čáp": "The Stork", "Vůz vlakové pošty I": "Railway Post Car I", "V Motolském ordoviku": "In the Motol Ordovician", "La Pedrera, na střeše I": "La Pedrera, on the Roof I", "La Pedrera, nádvoří": "La Pedrera, Courtyard", "Z Tibidaba I": "From Tibidabo I", "Masopust v Hlubočepích I": "Carnival in Hlubočepy I", "Masopust v Hlubočepích II": "Carnival in Hlubočepy II", "Masopust v Hlubočepích III": "Carnival in Hlubočepy III", "Masopust v Hlubočepích IV": "Carnival in Hlubočepy IV", "Masopust v Roztokách": "Carnival in Roztoky", "Stěhování pošty Praha 120 I": "Moving the Prague 120 Post Office I", "Stěhování pošty Praha 120 II": "Moving the Prague 120 Post Office II", "Zbrojnoš": "Squire", "Z Vodičkovy ulice": "From Vodičkova Street", "Miminka": "Babies", "Kafkova hlava": "Kafka's Head", "Lennonova zeď": "Lennon Wall", "Na procházce": "Out for a Walk", "Ze severní věže hlavního nádraží": "From the North Tower of the Main Station", "Petrské náměstí": "Petrské Square", "Masaryčka": "Masaryk Station", "Mateřská škola Kostelní": "Kostelní Street Nursery", "Z Velké strahovské zahrady I": "From the Great Strahov Garden I", "Františkánská zahrada": "Franciscan Garden", "Pražský čas I": "Prague Time I", "Pražský čas II": "Prague Time II", "Pražský čas III": "Prague Time III", "Pražský čas IV": "Prague Time IV", "Racci": "Gulls", "Dohráno": "Final Notes", "Brambůrky": "Crisps", "Tance I": "Dances I", "Tance II": "Dances II", "Po schodech": "Down the Stairs", "Trojčata na útěku": "Triplets on the Run", "Zvoníci ve svatém Vítu I": "Bell Ringers of St Vitus I", "Zvoníci ve svatém Vítu II": "Bell Ringers of St Vitus II", "Z mníšecké poutě I": "From the Mníšek Fair I", "Z mníšecké poutě II": "From the Mníšek Fair II", "Z Velké kunratické": "From Velká Kunratická", "Sukně": "Skirt", "Maja II": "Maja II", "Co je tam dole": "What's Down There", "U dubu": "By the Oak", "Od Kežmaroku": "From Kežmarok", "Kamenožrout": "Stone Eater", "Panský hříbek": "Bay Bolete", "Hřib v trávě": "Bolete in the Grass", "Okolo Třeboně": "Around Třeboň", "Blatná, zámek": "Blatná, Château", "Šumava, Roklanský potok": "Šumava, Roklanský Brook", "Zelená řeka": "Green River", "U Řeporyjí": "Near Řeporyje", "Hlubočepské jezírko": "Hlubočepy Pond", "Jaro u rybníka": "Spring by the Pond", "Nad Koněprusy": "Above Koněprusy", "U Zálší": "Near Zálší", "Ze zahrady Břevnovského kláštera": "From the Garden of Břevnov Monastery", "U Svaté Anny": "By St Anne's", "Nad Sezimovým Ústím": "Above Sezimovo Ústí", "Vlčí máky": "Poppies", "Nevěsta a ženich": "Bride and Groom", "U Hájů": "Near Háje", "Na Hamerském potoce": "On Hamerský Brook", "Přišlo jaro": "Spring Has Come", "Podzim v Mníšku pod Brdy I": "Autumn in Mníšek pod Brdy I", "Podzim v Mníšku pod Brdy II": "Autumn in Mníšek pod Brdy II", "Koniklec": "Pasqueflower", "Modřenec": "Grape Hyacinth", "Jabloňový květ": "Apple Blossom", "Chorvatsko, Cavtat": "Croatia, Cavtat", "Pláž v Malii": "Beach in Malia", "Nad Černovicemi": "Above Černovice", "Na břehu Innu I": "On the Banks of the Inn I", "Na břehu Innu II": "On the Banks of the Inn II", "Od Žirovnice": "From Žirovnice", "Cestou na Mljet": "On the Way to Mljet", "Vyhlídka na Gargano": "View of Gargano", "Maják v Postiře": "Lighthouse in Postira", "Břevnovský klášter, Vojtěška": "Břevnov Monastery, Vojtěška", "Zvonička u Marunov": "Bell Tower near Marunov", "Pohled z Cime de Caron": "View from Cime de Caron", "Les Trois Vallées, pohled do čtvrtého údolí": "Les Trois Vallées, View into the Fourth Valley", "Kopečky": "Little Hills", "Tramvaj II": "Tram II", "Lampa": "Lamp", "Surikaty": "Meerkats", "Vůz vlakové pošty": "Railway Post Car", "Z Tibidaba": "From Tibidabo", "U Brzkova": "Near Brzkov", "Zelená a modrá": "Green and Blue", "U Roškopova": "Near Roškopov", "Stíny nad Seinou": "Shadows over the Seine", "Stříbrná Vltava": "Silver Vltava", "Před výlovem": "Before the Pond Harvest", "Tramvaj I": "Tram I", "Kráska": "Beauty", "Kozák": "Birch Bolete", "Krasojezdkyně": "Trick Cyclist", "V bodláčí": "Among the Thistles", "Hřib": "Bolete", "Benátky II": "Venice II", "La Pedrera, na střeše II": "La Pedrera, on the Roof II", "Neznámá": "The Unknown", "Vlny": "Waves", "Z Malie I": "From Malia I", "Z Malie II": "From Malia II", "Ze Zbraslavi": "From Zbraslav", "Jehličí": "Needles", "Magičtí ptáčci": "Magic Birds", "Loďky": "Boats", "Křeslo pro hosta": "A Chair for the Guest", "Slamák II": "Straw Hat II", "Dvorecký most": "Dvorecký Bridge", "Planina Nida": "Nida Plateau", "Zvoníci ve svatém Vítu III": "Bell Ringers of St Vitus III", "Zvoníci ve svatém Vítu IV": "Bell Ringers of St Vitus IV", "Z Bašky": "From Baška", "Prvić II": "Prvić II", "Lávka v Roudné": "Footbridge in Roudná", "Z Velké strahovské zahrady II": "From the Great Strahov Garden II", "Kačer": "Drake", "Kachna": "Duck", "Muchomůrka": "Fly Agaric", "Pod Velkou Deštnou": "Below Velká Deštná", "Na Velký Rozsutec": "On the Way up Veľký Rozsutec", "Ze Starhradu": "From Starhrad", "U Riva del Garda": "Near Riva del Garda", "Nad Cavtatem": "Above Cavtat", "Šumava Javorník": "Šumava, Javorník", "Koně z Adamella": "Horses of Adamello", "U Gornje Igrane": "Near Gornja Igrane", "Pod Dvoračkami": "Below Dvoračky", "Kostelník": "The Sexton", "Pláž u Soči": "Beach on the Soča", "U chaty Prdek": "Near the Prdek Cottage", "Hřib v trávě II": "Bolete in the Grass II", "Hrad, Španělský sál": "Prague Castle, Spanish Hall", "Hrad, Široká chodba": "Prague Castle, The Wide Corridor", "Koniklec II": "Pasqueflower II", "Zelená hora": "Zelená Hora", "Zvonička u Marunov II": "Bell Tower near Marunov II", "Cestou z Jelsy do Bolu": "On the Way from Jelsa to Bol", "Z Vidovy hory": "From Vidova Gora", "Z Postiry": "From Postira", "Berlín": "Berlin", "Denisa a Dufík I": "Denisa and Dufík I", "Denisa a Dufík II": "Denisa and Dufík II", "Pod Zličínem": "Below Zličín", "Nadějná strojvůdkyně": "Promising Train Driver", "Šlechtična": "The Noblewoman", "Od Žlutých lázní": "From Žluté lázně", "Z Korčuly": "From Korčula"};
+const TITLE_EN = {"Sluneční metař": "Sun Sweeper", "Letíme do mlhy": "Flying into the Fog", "Náplavka": "Riverbank", "Obilí": "Grain", "Z železničního hřbitova": "From the Railway Graveyard", "Červená": "Red", "Skleničky": "Glasses", "Dívka z Boquerie": "Girl from La Boqueria", "Maják v Sučuraji": "Lighthouse in Sućuraj", "Benátky, z kampanily svatého Marka": "Venice, from St Mark's Campanile", "Benátky I": "Venice I", "Jindřichův Hradec, zámek": "Jindřichův Hradec, Château", "Ze Štvanice": "From Štvanice Island", "Tulipán": "Tulip", "Slamák I": "Straw Hat I", "Zátiší s berlemi I": "Still Life with Crutches I", "Zátiší s berlemi II": "Still Life with Crutches II", "Nad Strážným": "Above Strážný", "Cestou na Chleb I": "On the Way to Chleb I", "Cestou na Chleb II": "On the Way to Chleb II", "Cestou na Chleb III": "On the Way to Chleb III", "Z Chlebu": "From Chleb", "Dívka s bublifukem": "Girl with Soap Bubbles", "Pohled z Watles": "View from Watles", "Praha - hlavní nádraží": "Prague – Main Station", "Čáp": "The Stork", "Vůz vlakové pošty I": "Railway Post Car I", "V Motolském ordoviku": "In the Motol Ordovician", "La Pedrera, na střeše I": "La Pedrera, on the Roof I", "La Pedrera, nádvoří": "La Pedrera, Courtyard", "Z Tibidaba I": "From Tibidabo I", "Masopust v Hlubočepích I": "Carnival in Hlubočepy I", "Masopust v Hlubočepích II": "Carnival in Hlubočepy II", "Masopust v Hlubočepích III": "Carnival in Hlubočepy III", "Masopust v Hlubočepích IV": "Carnival in Hlubočepy IV", "Masopust v Roztokách": "Carnival in Roztoky", "Stěhování pošty Praha 120 I": "Moving the Prague 120 Post Office I", "Stěhování pošty Praha 120 II": "Moving the Prague 120 Post Office II", "Zbrojnoš": "Squire", "Z Vodičkovy ulice": "From Vodičkova Street", "Miminka": "Babies", "Kafkova hlava": "Kafka's Head", "Lennonova zeď": "Lennon Wall", "Na procházce": "Out for a Walk", "Ze severní věže hlavního nádraží": "From the North Tower of the Main Station", "Petrské náměstí": "Petrské Square", "Masaryčka": "Masaryk Station", "Mateřská škola Kostelní": "Kostelní Street Nursery", "Z Velké strahovské zahrady I": "From the Great Strahov Garden I", "Františkánská zahrada": "Franciscan Garden", "Pražský čas I": "Prague Time I", "Pražský čas II": "Prague Time II", "Pražský čas III": "Prague Time III", "Pražský čas IV": "Prague Time IV", "Racci": "Gulls", "Dohráno": "Final Notes", "Brambůrky": "Crisps", "Tance I": "Dances I", "Tance II": "Dances II", "Po schodech": "Down the Stairs", "Trojčata na útěku": "Triplets on the Run", "Zvoníci ve svatém Vítu I": "Bell Ringers of St Vitus I", "Zvoníci ve svatém Vítu II": "Bell Ringers of St Vitus II", "Z mníšecké poutě I": "From the Mníšek Fair I", "Z mníšecké poutě II": "From the Mníšek Fair II", "Z Velké kunratické": "From Velká Kunratická", "Sukně": "Skirt", "Maja II": "Maja II", "Co je tam dole": "What's Down There", "U dubu": "By the Oak", "Od Kežmaroku": "From Kežmarok", "Kamenožrout": "Stone Eater", "Panský hříbek": "Bay Bolete", "Hřib v trávě": "Bolete in the Grass", "Okolo Třeboně": "Around Třeboň", "Blatná, zámek": "Blatná, Château", "Šumava, Roklanský potok": "Šumava, Roklanský Brook", "Zelená řeka": "Green River", "U Řeporyjí": "Near Řeporyje", "Hlubočepské jezírko": "Hlubočepy Pond", "Jaro u rybníka": "Spring by the Pond", "Nad Koněprusy": "Above Koněprusy", "U Zálší": "Near Zálší", "Ze zahrady Břevnovského kláštera": "From the Garden of Břevnov Monastery", "U Svaté Anny": "By St Anne's", "Nad Sezimovým Ústím": "Above Sezimovo Ústí", "Vlčí máky": "Poppies", "Nevěsta a ženich": "Bride and Groom", "U Hájů": "Near Háje", "Na Hamerském potoce": "On Hamerský Brook", "Přišlo jaro": "Spring Has Come", "Podzim v Mníšku pod Brdy I": "Autumn in Mníšek pod Brdy I", "Podzim v Mníšku pod Brdy II": "Autumn in Mníšek pod Brdy II", "Koniklec": "Pasqueflower", "Modřenec": "Grape Hyacinth", "Jabloňový květ": "Apple Blossom", "Chorvatsko, Cavtat": "Croatia, Cavtat", "Pláž v Malii": "Beach in Malia", "Nad Černovicemi": "Above Černovice", "Na břehu Innu I": "On the Banks of the Inn I", "Na břehu Innu II": "On the Banks of the Inn II", "Od Žirovnice": "From Žirovnice", "Cestou na Mljet": "On the Way to Mljet", "Vyhlídka na Gargano": "View of Gargano", "Maják v Postiře": "Lighthouse in Postira", "Břevnovský klášter, Vojtěška": "Břevnov Monastery, Vojtěška", "Zvonička u Marunov": "Bell Tower near Marunov", "Pohled z Cime de Caron": "View from Cime de Caron", "Les Trois Vallées, pohled do čtvrtého údolí": "Les Trois Vallées, View into the Fourth Valley", "Kopečky": "Little Hills", "Tramvaj II": "Tram II", "PF 2027 Modré okno": "PF 2027 Blue Window", "PF 2027 Přišlo jaro": "PF 2027 Spring Has Come", "PF 2027 Z Libínského sedla": "PF 2027 From the Libín Saddle", "PF 2027 Změna směru": "PF 2027 Change of Direction", "PF 2026 Duha": "PF 2026 Rainbow", "PF 2026 Nad Černovicemi": "PF 2026 Above Černovice", "PF 2026 Svatá Anna": "PF 2026 St Anne", "PF 2025 Co je tam dole": "PF 2025 What's Down There", "PF 2025 Lom Amerika": "PF 2025 Amerika Quarry", "PF 2024 Cestou z Jelsy do Bolu": "PF 2024 On the Way from Jelsa to Bol", "PF 2024 Na Hamerském potoce": "PF 2024 On Hamerský Brook", "PF 2024 Pohled z Mont du Vallon": "PF 2024 View from Mont du Vallon", "PF 2023 Cestou na Mljet": "PF 2023 On the Way to Mljet", "PF 2023 Start": "PF 2023 Take-off", "PF 2023 Údolí Orelle": "PF 2023 Orelle Valley", "PF 2022 Z Cavtatu": "PF 2022 From Cavtat", "PF 2022 Hra": "PF 2022 Play", "PF 2021 Z Velké strahovské zahrady": "PF 2021 From the Great Strahov Garden", "PF 2021 Jabloňový květ": "PF 2021 Apple Blossom", "PF 2021 Petrská věž": "PF 2021 Petrská Tower",  "PF 2020 Pohled z Watles": "PF 2020 View from Watles", "PF 2018 Magičtí ptáčci": "PF 2018 Magic Birds", "PF 2018 Jehličí": "PF 2018 Needles", "PF 2018 Letíme do mlhy": "PF 2018 Flying into the Fog", "PF 2017 Z Novotného lávky": "PF 2017 From Novotného lávka", "PF 2017 Spolu": "PF 2017 Together", "PF 2016 Sluneční metař": "PF 2016 Sun Sweeper", "PF 2016 Z Chlebu": "PF 2016 From Chleb", "PF 2016 Skleničky": "PF 2016 Glasses", "PF 2016 Ze Štvanice": "PF 2016 From Štvanice Island", "PF 2016 Kráska": "PF 2016 Beauty", "PF 2015 Lampa": "PF 2015 Lamp", "PF 2015 Dvořákovo nábřeží": "PF 2015 Dvořák Embankment", "PF 2015 Horal": "PF 2015 Highlander", "PF 2015 Paprsky": "PF 2015 Rays", "PF 2014 Ledový betlém": "PF 2014 Ice Nativity", "PF 2014 Od Corvary": "PF 2014 From Corvara", "Z Libínského sedla": "From the Libín Saddle", "PF 2013 Zásady tvorby": "PF 2013 Principles of Composition", "PF 2013 Pod Velkou Deštnou": "PF 2013 Below Velká Deštná", "PF 2013 Pírko": "PF 2013 Feather", "PF 2013 Pěnová variace": "PF 2013 Foam Variation", "PF 2022 Z Řeporyjí": "PF 2022 From Řeporyje", "Paprsky": "Rays", "Modré okno": "Blue Window", "Z Mníšku do Rymáně": "From Mníšek to Rymáně", "Pírko": "Feather", "Lampa": "Lamp", "Surikaty": "Meerkats", "Vůz vlakové pošty": "Railway Post Car", "Z Tibidaba": "From Tibidabo", "U Brzkova": "Near Brzkov", "Zelená a modrá": "Green and Blue", "U Roškopova": "Near Roškopov", "Stíny nad Seinou": "Shadows over the Seine", "Stříbrná Vltava": "Silver Vltava", "Před výlovem": "Before the Pond Harvest", "Tramvaj I": "Tram I", "Kráska": "Beauty", "Kozák": "Birch Bolete", "Krasojezdkyně": "Trick Cyclist", "V bodláčí": "Among the Thistles", "Hřib": "Bolete", "Benátky II": "Venice II", "La Pedrera, na střeše II": "La Pedrera, on the Roof II", "Neznámá": "The Unknown", "Vlny": "Waves", "Z Malie I": "From Malia I", "Z Malie II": "From Malia II", "Ze Zbraslavi": "From Zbraslav", "Jehličí": "Needles", "Magičtí ptáčci": "Magic Birds", "Loďky": "Boats", "Křeslo pro hosta": "A Chair for the Guest", "Slamák II": "Straw Hat II", "Dvorecký most": "Dvorecký Bridge", "Planina Nida": "Nida Plateau", "Zvoníci ve svatém Vítu III": "Bell Ringers of St Vitus III", "Zvoníci ve svatém Vítu IV": "Bell Ringers of St Vitus IV", "Z Bašky": "From Baška", "Prvić II": "Prvić II", "Lávka v Roudné": "Footbridge in Roudná", "Z Velké strahovské zahrady II": "From the Great Strahov Garden II", "Kačer": "Drake", "Změna směru": "Change of Direction", "Muchomůrka": "Fly Agaric", "Pod Velkou Deštnou": "Below Velká Deštná", "Na Velký Rozsutec": "On the Way up Veľký Rozsutec", "Ze Starhradu": "From Starhrad", "U Riva del Garda": "Near Riva del Garda", "Nad Cavtatem": "Above Cavtat", "Šumava Javorník": "Šumava, Javorník", "Koně z Adamella": "Horses of Adamello", "U Gornje Igrane": "Near Gornja Igrane", "Pod Dvoračkami": "Below Dvoračky", "Kostelník": "The Sexton", "Pláž u Soči": "Beach on the Soča", "U chaty Prdek": "Near the Prdek Cottage", "Hřib v trávě II": "Bolete in the Grass II", "Hrad, Španělský sál": "Prague Castle, Spanish Hall", "Hrad, Široká chodba": "Prague Castle, The Wide Corridor", "Koniklec II": "Pasqueflower II", "Zelená hora": "Zelená Hora", "Zvonička u Marunov II": "Bell Tower near Marunov II", "Cestou z Jelsy do Bolu": "On the Way from Jelsa to Bol", "Z Vidovy hory": "From Vidova Gora", "Z Postiry": "From Postira", "Berlín": "Berlin", "Denisa a Dufík I": "Denisa and Dufík I", "Denisa a Dufík II": "Denisa and Dufík II", "Pod Zličínem": "Below Zličín", "Nadějná strojvůdkyně": "Promising Train Driver", "Šlechtična": "The Noblewoman", "Od Žlutých lázní": "From Žluté lázně", "Z Korčuly": "From Korčula"};
 const T = { cs: {"hint": "Vyberte kategorii a zobrazí se fotky.", "hintCity": "Vyberte Prahu, Barcelonu nebo Ostatní a zobrazí se fotky.", "enlarge": "Zvětšit snímek: ", "btn": "EN", "btnAria": "Switch to English", "dlg": "Náhled snímku", "brand": "Vít Fikejzl, na začátek stránky"}, en: {"navGal": "Gallery", "navAbout": "About", "sub1": "An Old Photographer with <span>Promise</span>", "sub2": "An Old Photographer with <span style=\"color:var(--sun)\">Promise</span>", "galH": "Gallery", "f_krajina": "Landscape", "f_hory": "Mountains", "f_mesta": "Cities", "f_priroda": "Nature", "f_doprava": "Transport", "f_lide": "People", "f_kostely": "Churches", "f_zeny": "Women", "f_nezarazeno": "Still Life", "sf_praha": "Prague", "sf_barcelona": "Barcelona", "sf_ostatni": "Other", "empty": "There are no photos in this category yet.", "contact": "Contact", "aboutLabel": "About me", "aboutText": "\n          <p>The Latin root of my first name, <i>Vitus</i>, means lively, joyful, and full of life. That may explain why photography has always been, above all, a source of joy for me. Now that I’ve passed sixty, I have decided to describe myself as an old photographer with promise.</p>\n          <p>The world is colourful, so I usually photograph it in colour. Black and white are colours too, which is why I also enjoy black-and-white photography. Every now and then, I venture somewhere in between.</p>\n          <p>I have never been one for sitting on the fence. I’d much rather be up in the mountains. Still, I can photograph perfectly flat landscapes when the occasion demands.</p>\n          <p>I brighten up my daily commute by photographing Prague. My employer makes this easy by being conveniently located in the city centre. From there, I can choose my route according to whim, radiating out in all directions like the points of a star.</p>\n          <p>Once, I won the Other category in an astronomy photography competition, despite the fact that my picture contained not a single star. My photographs of Prague have earned me a few certificates and awards as well. They currently reside in a drawer, where all truly important honours belong.</p>\n          <p>Outside Prague, I enjoy cycling. The riders behind me tend to keep a healthy distance because they know I may hit the brakes without warning the moment something catches my photographic eye.</p>\n          <p>Occasionally, I complement a landscape with a young lady. Summer can be hot, and when the temperature rises, I sometimes find myself with no alternative but to photograph her exactly as nature and the weather intended.</p>\n          <p>My photography alternates between minimalist and maximalist approaches. It seems a pity to own a camera capable of capturing millions of pixels and then not let them fulfil their destiny. So at least a few times each year, I make a determined effort to ensure that the maximum possible number of pixels gets an opportunity to shine in every colour imaginable.</p>\n", "close": "Close", "prev": "Previous", "next": "Next", "hint": "Choose a category to see the photos.", "hintCity": "Choose Prague, Barcelona or Other to see the photos.", "enlarge": "Enlarge photo: ", "btn": "CZ", "btnAria": "Přepnout do češtiny", "dlg": "Photo preview", "brand": "Vít Fikejzl, back to the start"} };
 document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (!(k in T.cs)) T.cs[k] = el.innerHTML; });
 document.querySelectorAll("[data-i18n-aria]").forEach(el => { const k = el.dataset.i18nAria; if (!(k in T.cs)) T.cs[k] = el.getAttribute("aria-label"); });
@@ -312,6 +319,7 @@ const PHOTOS = [
   { t: "Čáp", c: "doprava", src: "foto/cap.jpg", w: 2000, h: 1333 },
   { t: "Vůz vlakové pošty", c: "doprava", src: "foto/vuz-vlakove-posty-2.jpg", w: 2000, h: 1500 },
   { t: "Rataje nad Sázavou", c: "doprava", src: "foto/rataje-nad-sazavou.jpg", w: 1600, h: 1067 },
+  { t: "Z Mníšku do Rymáně", c: "doprava", src: "foto/z-mnisku-do-rymane.jpg", w: 1067, h: 1600 },
   { t: "V Motolském ordoviku", c: "doprava", src: "foto/motorak-v-zarezu.jpg", w: 2000, h: 1333 },
   { t: "Aeri del Port", c: "doprava mesta barcelona", src: "foto/aeri-del-port.jpg", w: 1600, h: 1067 },
   { t: "Casa Amatller", c: "mesta barcelona", src: "foto/barcelona-secesni-interier.jpg", w: 2000, h: 1333 },
@@ -484,7 +492,7 @@ const PHOTOS = [
   { t: "Na Hamerském potoce", c: "krajina", src: "foto/na-hamerskem-potoce.jpg", w: 2000, h: 1333 },
   { t: "Přišlo jaro", c: "priroda", src: "foto/prislo-jaro.jpg", w: 2000, h: 1500 },
   { t: "Kačer", c: "priroda", src: "foto/kachna.jpg", w: 2000, h: 1333 },
-  { t: "Kachna", c: "priroda", src: "foto/kachna-2.jpg", w: 2000, h: 1333 },
+  { t: "Změna směru", c: "priroda", src: "foto/kachna-2.jpg", w: 2000, h: 1333 },
   { t: "Jehličí", c: "priroda", src: "foto/jehlici.jpg", w: 2000, h: 1500 },
   { t: "Sid I", c: "priroda", src: "foto/sid.jpg", w: 2000, h: 1333 },
   { t: "Sid II", c: "priroda", src: "foto/sid-2.jpg", w: 1600, h: 1067 },
@@ -496,6 +504,68 @@ const PHOTOS = [
   { t: "Modřenec", c: "priroda", src: "foto/modrinec.jpg", w: 1600, h: 1067 },
   { t: "Jabloňový květ", c: "priroda", src: "foto/jablonovy-kvet.jpg", w: 2000, h: 1333 },
   { t: "Obilí", c: "priroda", src: "foto/jecmenne-pole.jpg", w: 1200, h: 1600 },
+  { t: "Pírko", c: "priroda", src: "foto/pirko-na-kapradi.jpg", w: 1333, h: 2000 },
+  { t: "Paprsky", c: "priroda", src: "foto/mrazive-rano.jpg", w: 1600, h: 1067 },
+  { t: "Modré okno", c: "priroda", src: "foto/modre-okno.jpg", w: 2000, h: 1333 },
+  { t: "PF 2027 Modré okno", c: "pf", src: "foto/pf-2027-modre-okno.jpg", w: 2000, h: 1333 },
+  { t: "PF 2027 Přišlo jaro", c: "pf", src: "foto/pf-2027-prislo-jaro.jpg", w: 2000, h: 1333 },
+  { t: "PF 2027 Z Libínského sedla", c: "pf", src: "foto/pf-2027-z-libinskeho-sedla.jpg", w: 2000, h: 1333 },
+  { t: "PF 2027 Změna směru", c: "pf", src: "foto/pf-2027-zmena-smeru.jpg", w: 2000, h: 1333 },
+  { t: "PF 2026 Anna", c: "pf", src: "foto/pf-2026-anna.jpg", w: 1333, h: 2000 },
+  { t: "PF 2026 Duha", c: "pf", src: "foto/pf-2026-duha.jpg", w: 2000, h: 1333 },
+  { t: "PF 2026 Nad Černovicemi", c: "pf", src: "foto/pf-2026-nad-cernovicemi.jpg", w: 2000, h: 1333 },
+  { t: "PF 2026 Svatá Anna", c: "pf", src: "foto/pf-2026-svata-anna.jpg", w: 2000, h: 1333 },
+  { t: "PF 2025 Co je tam dole", c: "pf", src: "foto/pf-2025-co-je-tam-dole-hr.jpg", w: 1333, h: 2000 },
+  { t: "PF 2025 Lom Amerika", c: "pf", src: "foto/pf-2025-lom-amerika-hr.jpg", w: 2000, h: 1333 },
+  { t: "PF 2025 Marunovia", c: "pf", src: "foto/pf-2025-marunovia-hr.jpg", w: 2000, h: 1333 },
+  { t: "PF 2025 Masse", c: "pf", src: "foto/pf-2025-masse-hr.jpg", w: 2000, h: 1333 },
+  { t: "PF 2024 Cestou z Jelsy do Bolu", c: "pf", src: "foto/pf-2024-cestou-z-jelsy-do-bolu.jpg", w: 1600, h: 1067 },
+  { t: "PF 2024 Na Hamerském potoce", c: "pf", src: "foto/pf-2024-na-hamerskem-potoce.jpg", w: 1600, h: 1067 },
+  { t: "PF 2024 Pohled z Mont du Vallon", c: "pf", src: "foto/pf-2024-pohled-z-mont-du-vallon.jpg", w: 1600, h: 1067 },
+  { t: "PF 2023 Cestou na Mljet", c: "pf", src: "foto/pf-2023-cestou-na-mljet.jpg", w: 1600, h: 1067 },
+  { t: "PF 2023 Johana", c: "pf", src: "foto/pf-2023-johana.jpg", w: 1600, h: 1067 },
+  { t: "PF 2023 Start", c: "pf", src: "foto/pf-2023-start.jpg", w: 1600, h: 1067 },
+  { t: "PF 2023 Údolí Orelle", c: "pf", src: "foto/pf-2023-udoli-orelle.jpg", w: 1600, h: 1067 },
+  { t: "PF 2022 Z Cavtatu", c: "pf", src: "foto/pf-2022-z-cavtatu.jpg", w: 2000, h: 1333 },
+  { t: "PF 2022 Seceda", c: "pf", src: "foto/pf-2022-seceda.jpg", w: 2000, h: 1333 },
+  { t: "PF 2022 Hra", c: "pf", src: "foto/pf-2022-hra.jpg", w: 2000, h: 1333 },
+  { t: "PF 2022 Z Řeporyjí", c: "pf", src: "foto/pf-2022-z-reporyji.jpg", w: 2000, h: 1333 },
+  { t: "PF 2021 Z Velké strahovské zahrady", c: "pf", src: "foto/pf-2021-z-velke-strahovske-zahrady.jpg", w: 2000, h: 1333 },
+  { t: "PF 2021 Jabloňový květ", c: "pf", src: "foto/pf-2021-kvety-jablone.jpg", w: 2000, h: 1333 },
+  { t: "PF 2021 Petrská věž", c: "pf", src: "foto/pf-2021-petrska-vez.jpg", w: 2000, h: 1333 },
+  { t: "PF 2020 Vojtěška", c: "pf", src: "foto/pf-2020-vojteska.jpg", w: 2000, h: 1333 },
+  { t: "PF 2020 Janské Lázně", c: "pf", src: "foto/pf-2020-kostel.jpg", w: 2000, h: 1334 },
+  { t: "PF 2020 Pohled z Watles", c: "pf", src: "foto/pf-2020-pohled-z-watles.jpg", w: 2000, h: 1333 },
+  { t: "PF 2020 Skaličák", c: "pf", src: "foto/pf-2020-skalicak.jpg", w: 2000, h: 1333 },
+  { t: "PF 2019 Blidinje", c: "pf", src: "foto/pf-2019-blidinje.jpg", w: 1600, h: 1067 },
+  { t: "PF 2019 Malia", c: "pf", src: "foto/pf-2019-malia.jpg", w: 1600, h: 1067 },
+  { t: "PF 2019 Samnaun", c: "pf", src: "foto/pf-2019-samnaun.jpg", w: 1600, h: 1067 },
+  { t: "PF 2018 Magičtí ptáčci", c: "pf", src: "foto/pf-2018-magicti-ptacci.jpg", w: 2000, h: 1333 },
+  { t: "PF 2018 Jehličí", c: "pf", src: "foto/pf-2018-jehlici.jpg", w: 2000, h: 1333 },
+  { t: "PF 2018 Krteň", c: "pf", src: "foto/pf-2018-krten.jpg", w: 1333, h: 2000 },
+  { t: "PF 2018 Letíme do mlhy", c: "pf", src: "foto/pf-2018-letime-do-mlhy.jpg", w: 2000, h: 1334 },
+  { t: "PF 2017 Z Novotného lávky", c: "pf", src: "foto/pf-2017-z-novotneho-lavky.jpg", w: 2000, h: 1333 },
+  { t: "PF 2017 Strážné", c: "pf", src: "foto/pf-2017-strazny.jpg", w: 2000, h: 1333 },
+  { t: "PF 2017 Spolu", c: "pf", src: "foto/pf-2017-spolu.jpg", w: 2000, h: 1334 },
+  { t: "PF 2016 Marmolada", c: "pf", src: "foto/pf-2016-marmolada.jpg", w: 2000, h: 1333 },
+  { t: "PF 2016 Sluneční metař", c: "pf", src: "foto/pf-2016-slunecni-metar.jpg", w: 1333, h: 2000 },
+  { t: "PF 2016 Z Chlebu", c: "pf", src: "foto/pf-2016-z-chlebu.jpg", w: 2000, h: 1333 },
+  { t: "PF 2016 Skleničky", c: "pf", src: "foto/pf-2016-sklenicky.jpg", w: 2000, h: 1333 },
+  { t: "PF 2016 Ze Štvanice", c: "pf", src: "foto/pf-2016-ze-stvanice.jpg", w: 2000, h: 1333 },
+  { t: "PF 2016 Kráska", c: "pf", src: "foto/pf-2016-kraska.jpg", w: 2000, h: 1333 },
+  { t: "PF 2015 Lampa", c: "pf", src: "foto/pf-2015-lampa.jpg", w: 2000, h: 1333 },
+  { t: "PF 2015 Dvořákovo nábřeží", c: "pf", src: "foto/pf-2015-dvorakovo-nabrezi.jpg", w: 1333, h: 2000 },
+  { t: "PF 2015 Piz Ciavazes", c: "pf", src: "foto/pf-2015-piz-ciavazes.jpg", w: 1333, h: 2000 },
+  { t: "PF 2015 Horal", c: "pf", src: "foto/pf-2015-horal.jpg", w: 1333, h: 2000 },
+  { t: "PF 2015 Paprsky", c: "pf", src: "foto/pf-2015-paprsky.jpg", w: 2000, h: 1333 },
+  { t: "PF 2014 Ledový betlém", c: "pf", src: "foto/pf-2014-ledovy-betlem.jpg", w: 2000, h: 1334 },
+  { t: "PF 2014 Aiguilles d'Arves", c: "pf", src: "foto/pf-2014-aiguilles-darves.jpg", w: 1333, h: 2000 },
+  { t: "PF 2014 Od Corvary", c: "pf", src: "foto/pf-2014-od-corvary.jpg", w: 2000, h: 1334 },
+  { t: "PF 2013 Pod Velkou Deštnou", c: "pf", src: "foto/pf-2013-pod-velkou-destnou.jpg", w: 1600, h: 1067 },
+  { t: "PF 2013 Pírko", c: "pf", src: "foto/pf-2013-pirko.jpg", w: 1067, h: 1600 },
+  { t: "PF 2013 Pěnová variace", c: "pf", src: "foto/pf-2013-penova-variace.jpg", w: 1600, h: 1067 },
+  { t: "PF 2004 - 2013", c: "pf", src: "foto/pf-2004-2013.jpg", w: 1500, h: 1500 },
+  { t: "PF 2013 Zásady tvorby", c: "pf", src: "foto/pf-2013-zasady-tvorby.jpg", w: 2000, h: 1333 },
   { t: "Chorvatsko, Cavtat", c: "krajina", src: "foto/zapad-slunce-nad-morem.jpg", w: 2000, h: 1333 },
   { t: "Soukeník", c: "krajina", src: "foto/soukenik.jpg", w: 2000, h: 1334 },
   { t: "Z Malie I", c: "krajina", src: "foto/z-malie-2.jpg", w: 2000, h: 1333 },
@@ -506,6 +576,7 @@ const PHOTOS = [
   { t: "Rožmberk", c: "krajina", src: "foto/rozmberk.jpg", w: 1600, h: 1200 },
   { t: "U Brzkova", c: "krajina", src: "foto/u-brzkova.jpg", w: 2000, h: 1333 },
   { t: "Zelená a modrá", c: "krajina", src: "foto/zelena-a-modra.jpg", w: 2000, h: 1333 },
+  { t: "Z Libínského sedla", c: "krajina", src: "foto/z-libinskeho-sedla.jpg", w: 2000, h: 1333 },
   { t: "Prvić I", c: "krajina", src: "foto/prvic.jpg", w: 2000, h: 1333 },
   { t: "Prvić II", c: "krajina", src: "foto/pohled-na-prvic.jpg", w: 1600, h: 1067 },
   { t: "Lávka v Roudné", c: "krajina", src: "foto/lavka-v-roudne.jpg", w: 2000, h: 1333 },
@@ -551,6 +622,7 @@ const PHOTOS = [
   { t: "Skalka", c: "kostely", src: "foto/skalka.jpg", w: 1600, h: 900 },
   { t: "Barcelona, Santa Maria del Mar", c: "kostely mesta barcelona", src: "foto/santa-maria-del-mar.jpg", w: 1600, h: 1067 },
   { t: "Zvonička u Marunov", c: "kostely", src: "foto/zvonicka-u-marunov-2.jpg", w: 2000, h: 1333 },
+  { t: "Janské Lázně", c: "kostely", src: "foto/janske-lazne.jpg", w: 2000, h: 1334 },
   { t: "Pohled z Cime de Caron", c: "hory", src: "foto/hory-02.jpg", w: 2000, h: 1333 },
   { t: "Torri del Sella", c: "hory", src: "foto/hory-03.jpg", w: 2000, h: 1333 },
   { t: "Gruppo Sella", c: "hory", src: "foto/hory-07.jpg", w: 2000, h: 1333 },
@@ -577,6 +649,12 @@ const PHOTOS = [
   { t: "Ze Starhradu", c: "hory", src: "foto/ze-starhradu.jpg", w: 2000, h: 1500 },
   { t: "U Riva del Garda", c: "hory", src: "foto/u-riva-del-garda.jpg", w: 1334, h: 2000 },
 ];
+
+// dočasná kategorie PF – zobrazuje se do 15. 1. 2027 včetně, od 16. 1. 2027 zmizí tlačítko i fotky
+if (new Date() >= new Date(2027, 0, 16)) {
+  for (let k = PHOTOS.length - 1; k >= 0; k--) if ((PHOTOS[k].c || "").split(/\s+/).includes("pf")) PHOTOS.splice(k, 1);
+  document.querySelector('#mainFilters [data-f="pf"]')?.remove();
+}
 
 // galerie
 const grid = document.getElementById("grid");
@@ -638,7 +716,7 @@ function applyFilter() {
   layoutTwo();
   sBtns.forEach(x => x.setAttribute("aria-pressed", x.dataset.sf === curSub));
   // když jsou zobrazené fotky, sekce O mně se pod nimi neukazuje
-  document.getElementById("o-mne").hidden = n > 0 || !!curF || window.jenGalerie === true;
+  document.getElementById("o-mne").hidden = n > 0 || !!curF || window.jenGalerie === true || window.jenUvod === true;
 }
 // druhé klepnutí na aktivní kategorii fotky zase skryje
 fBtns.forEach(b => b.addEventListener("click", () => {
@@ -675,13 +753,13 @@ document.addEventListener("keydown", e => { if (!lb.open) return; if (e.key === 
 const omne = document.getElementById("o-mne"), gal = document.getElementById("galerie");
 const uvod = document.getElementById("uvod");
 // odkazy v menu nemění adresu (#), takže po obnovení stránky se web otevře na titulní straně
-document.querySelector('.top nav a[href="#galerie"]').addEventListener("click", e => { e.preventDefault(); window.jenGalerie = true; uvod.hidden = true; omne.hidden = true; gal.hidden = false; if (!curF) document.querySelector('#mainFilters [data-f="hory"]').click(); scrollTo(0, 0); });
-document.querySelector('.top nav a[href="#o-mne"]').addEventListener("click", e => { e.preventDefault(); window.jenGalerie = false; uvod.hidden = true; gal.hidden = true; omne.hidden = false; scrollTo(0, 0); });
+document.querySelector('.top nav a[href="#galerie"]').addEventListener("click", e => { e.preventDefault(); window.jenUvod = false; window.jenGalerie = true; uvod.hidden = true; omne.hidden = true; gal.hidden = false; if (!curF) (document.querySelector('#mainFilters [data-f="pf"]') || document.querySelector('#mainFilters [data-f="hory"]')).click(); scrollTo(0, 0); });
+document.querySelector('.top nav a[href="#o-mne"]').addEventListener("click", e => { e.preventDefault(); window.jenUvod = false; window.jenGalerie = false; uvod.hidden = true; gal.hidden = true; omne.hidden = false; scrollTo(0, 0); });
 try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
 scrollTo(0, 0);
 
 // logo vrátí úvodní stranu se vším
-document.querySelector('.brand').addEventListener("click", e => { e.preventDefault(); window.jenGalerie = false; uvod.hidden = false; gal.hidden = false; applyFilter(); scrollTo(0, 0); });
+document.querySelector('.brand').addEventListener("click", e => { e.preventDefault(); window.jenGalerie = false; uvod.hidden = false; applyFilter(); gal.hidden = true; omne.hidden = true; window.jenUvod = true; scrollTo(0, 0); });
 function setLang(l) {
   lang = l;
   try { localStorage.setItem("lang", l); } catch (e) {}
@@ -706,7 +784,7 @@ document.getElementById("langBtn").addEventListener("click", () => setLang(lang 
 setLang(lang);
 // zapamatovat si, kde návštěvník je (sekce, kategorie, posun), aby po obnovení stránky zůstal na stejném místě
 function viewName() { return !uvod.hidden ? "uvod" : (!gal.hidden ? "galerie" : "omne"); }
-function getView() { return { v: viewName(), f: curF, sub: curSub, y: Math.round(scrollY) }; }
+function getView() { return { v: viewName(), u: !!window.jenUvod, f: curF, sub: curSub, y: Math.round(scrollY) }; }
 function saveView() { try { sessionStorage.setItem("webView", JSON.stringify(getView())); } catch (e) {} }
 function restoreView(st) {
   if (!st || !st.v) return 0;
@@ -715,6 +793,7 @@ function restoreView(st) {
   curF = st.f || null; curSub = st.sub || null;
   fBtns.forEach(x => x.setAttribute("aria-pressed", x.dataset.f === curF));
   applyFilter();
+  if (st.v === "uvod" && st.u) { window.jenUvod = true; gal.hidden = true; omne.hidden = true; }
   return st.y || 0;
 }
 let savedView = null;
