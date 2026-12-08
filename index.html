@@ -112,6 +112,7 @@ dialog {
   border: 0; padding: 0; background: transparent; max-width: min(1100px, 94vw); width: fit-content; color: #e6e9e5;
 }
 dialog::backdrop { background: #0a0d0c; }
+dialog img { touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
 dialog img { display: block; width: auto; height: auto; max-width: min(1100px, 94vw); max-height: 82vh; }
 .lb-bar { min-width: min(320px, 94vw); }
 .lb-bar { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 10px; padding-top: 12px; }
@@ -747,6 +748,15 @@ document.getElementById("lbNext").onclick = () => step(1);
 document.getElementById("lbClose").onclick = () => lb.close();
 lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 document.addEventListener("keydown", e => { if (!lb.open) return; if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+// mobil: posun prstem doleva = další fotka, doprava = předchozí
+let tX = null, tY = 0, tMulti = false;
+lb.addEventListener("touchstart", e => { tMulti = e.touches.length > 1; if (tMulti) return; tX = e.touches[0].clientX; tY = e.touches[0].clientY; }, { passive: true });
+lb.addEventListener("touchmove", e => { if (e.touches.length > 1) tMulti = true; }, { passive: true });
+lb.addEventListener("touchend", e => {
+  if (tX === null || tMulti || (window.visualViewport && visualViewport.scale > 1.05)) { tX = null; return; }
+  const t = e.changedTouches[0], dx = t.clientX - tX, dy = t.clientY - tY; tX = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+}, { passive: true });
 
 // kopírování e-mailu
 // menu: Galerie skryje sekci O mně, O mně skryje galerii
