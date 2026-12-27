@@ -702,9 +702,12 @@ function layoutTwo() {
   // fotky se skládají do sloupců absolutním umístěním (funguje i ve starších prohlížečích, např. v TV Samsung,
   // které neumějí mřížku delší než 1000 řádků)
   const shots = [...grid.querySelectorAll(".shot")];
-  shots.forEach(s => { s.style.left = ""; s.style.top = ""; s.style.width = ""; });
-  grid.style.height = "";
-  if (!grid.classList.contains("two")) return;
+  if (!grid.classList.contains("two")) {
+    shots.forEach(s => { s.style.left = ""; s.style.top = ""; s.style.width = ""; });
+    grid.style.height = "";
+    return;
+  }
+  // výšku galerie během přepočtu nenulovat – jinak by stránka na okamžik zkrátila a odskočila nahoru
   const w = grid.clientWidth, n = w >= 900 ? 3 : (w >= 600 ? 2 : 1);
   const COLGAP = 20, GAP = 26, cw = (w - COLGAP * (n - 1)) / n, h = new Array(n).fill(0);
   const vis = shots.filter(s => !s.hidden);
