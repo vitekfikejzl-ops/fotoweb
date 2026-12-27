@@ -91,6 +91,7 @@ section { padding-block: 56px; border-top: 1px solid var(--line); }
 .shot { break-inside: avoid; margin: 0 0 26px; }
 .shot button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .shot img { display: block; width: 100%; height: auto; max-width: 100%; transition: filter .25s; }
+.grid.two .shot img { object-fit: cover; }
 .shot button:hover img { filter: brightness(1.06); }
 .shot figcaption { margin-top: 10px; }
 .shot h3 { font-family: var(--body); font-weight: 400; font-size: .92rem; line-height: 1.3; color: var(--muted); }
@@ -707,12 +708,24 @@ function layoutTwo() {
   shots.filter(s => !s.hidden).forEach(s => {
     const c = h.indexOf(Math.min(...h));
     s.style.gridColumn = String(c + 1);
-    const span = Math.ceil((s.getBoundingClientRect().height + GAP) / ROW);
+    // výšku fotky počítat z jejích rozměrů, ne z načteného obrázku (starší prohlížeče, např. v TV Samsung, ji před načtením neznají)
+    const im = s.querySelector("img"), cap = s.querySelector("figcaption");
+    const iw = s.getBoundingClientRect().width;
+    const ih = im.naturalWidth ? iw * im.naturalHeight / im.naturalWidth : iw * im.height / im.width;
+    const hh = ih + (cap ? cap.getBoundingClientRect().height + 10 : 0);
+    const span = Math.ceil((hh + GAP) / ROW);
     s.style.gridRow = (h[c] + 1) + " / span " + span;
     h[c] += span;
+    // malé rozdíly výšek sloupců (do 60 px) vyrovnat, aby další fotky začínaly ve stejné výšce
+    const top = Math.max(...h);
+    for (let k = 0; k < n; k++) if (top - h[k] <= 30) h[k] = top;
   });
 }
 addEventListener("resize", () => layoutTwo());
+// po načtení každé fotky rozložení zkontrolovat znovu (pojistka pro starší prohlížeče)
+let relayT = 0;
+grid.addEventListener("load", () => { clearTimeout(relayT); relayT = setTimeout(layoutTwo, 120); }, true);
+addEventListener("load", () => layoutTwo());
 function applyFilter() {
   let n = 0;
   document.querySelectorAll(".shot").forEach(s => { s.hidden = !match(cats(s), curF, curSub); if (!s.hidden) n++; });
