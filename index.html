@@ -85,8 +85,8 @@ section { padding-block: 56px; border-top: 1px solid var(--line); }
 .subfilters button { font-size: .72rem; padding: 5px 12px; }
 
 .grid { columns: 3 300px; column-gap: 20px; }
-.grid.two { columns: auto; display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); grid-auto-rows: 2px; gap: 0 20px; align-items: start; }
-.grid.two .shot { margin: 0; }
+.grid.two { columns: auto; display: block; position: relative; }
+.grid.two .shot { margin: 0; position: absolute; }
 
 .shot { break-inside: avoid; margin: 0 0 26px; }
 .shot button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
@@ -699,27 +699,30 @@ function match(c, f, sub) {
 }
 // sloupce (Ženy): každá další fotka jde do nejkratšího sloupce, pořadí shora dolů zůstane zachované
 function layoutTwo() {
+  // fotky se skládají do sloupců absolutním umístěním (funguje i ve starších prohlížečích, např. v TV Samsung,
+  // které neumějí mřížku delší než 1000 řádků)
   const shots = [...grid.querySelectorAll(".shot")];
-  shots.forEach(s => { s.style.gridColumn = ""; s.style.gridRow = ""; });
+  shots.forEach(s => { s.style.left = ""; s.style.top = ""; s.style.width = ""; });
+  grid.style.height = "";
   if (!grid.classList.contains("two")) return;
   const w = grid.clientWidth, n = w >= 900 ? 3 : (w >= 600 ? 2 : 1);
-  grid.style.setProperty("--cols", n);
-  const ROW = 2, GAP = 26, h = new Array(n).fill(0);
-  shots.filter(s => !s.hidden).forEach(s => {
+  const COLGAP = 20, GAP = 26, cw = (w - COLGAP * (n - 1)) / n, h = new Array(n).fill(0);
+  const vis = shots.filter(s => !s.hidden);
+  vis.forEach(s => { s.style.width = cw + "px"; });
+  const caps = vis.map(s => { const c = s.querySelector("figcaption"); return c ? c.getBoundingClientRect().height + 10 : 0; });
+  vis.forEach((s, i) => {
     const c = h.indexOf(Math.min(...h));
-    s.style.gridColumn = String(c + 1);
-    // výšku fotky počítat z jejích rozměrů, ne z načteného obrázku (starší prohlížeče, např. v TV Samsung, ji před načtením neznají)
-    const im = s.querySelector("img"), cap = s.querySelector("figcaption");
-    const iw = s.getBoundingClientRect().width;
-    const ih = im.naturalWidth ? iw * im.naturalHeight / im.naturalWidth : iw * im.height / im.width;
-    const hh = ih + (cap ? cap.getBoundingClientRect().height + 10 : 0);
-    const span = Math.ceil((hh + GAP) / ROW);
-    s.style.gridRow = (h[c] + 1) + " / span " + span;
-    h[c] += span;
+    // výšku fotky počítat z jejích rozměrů, ne z načteného obrázku
+    const im = s.querySelector("img");
+    const ih = im.naturalWidth ? cw * im.naturalHeight / im.naturalWidth : cw * im.height / im.width;
+    s.style.left = (c * (cw + COLGAP)) + "px";
+    s.style.top = h[c] + "px";
+    h[c] += ih + caps[i] + GAP;
     // malé rozdíly výšek sloupců (do 60 px) vyrovnat, aby další fotky začínaly ve stejné výšce
     const top = Math.max(...h);
-    for (let k = 0; k < n; k++) if (top - h[k] <= 30) h[k] = top;
+    for (let k = 0; k < n; k++) if (top - h[k] <= 60) h[k] = top;
   });
+  grid.style.height = Math.max(0, Math.max(...h) - GAP) + "px";
 }
 addEventListener("resize", () => layoutTwo());
 // po načtení každé fotky rozložení zkontrolovat znovu (pojistka pro starší prohlížeče)
