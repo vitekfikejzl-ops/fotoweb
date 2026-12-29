@@ -839,6 +839,9 @@ function restoreView(st) {
 let savedView = null;
 try { savedView = (window.claude && window.claude.hot && window.claude.hot.data && window.claude.hot.data.view) || JSON.parse(sessionStorage.getItem("webView") || "null"); } catch (e) {}
 const restoreY = restoreView(savedView);
+// přímý odkaz fikejzl.com/PF2027 (složka PF2027 obsahuje kopii této stránky): otevře rovnou galerii PF,
+// po 15. 1. 2027, kdy kategorie PF zmizí, otevře galerii Hory
+if (/\/pf2027\/?(index\.html)?$/i.test(location.pathname) && !(savedView && savedView.v)) document.querySelector('.top nav a[href="#galerie"]').click();
 const goY = () => scrollTo(0, restoreY);
 goY(); requestAnimationFrame(goY); addEventListener("load", goY);
 try { if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ view: getView() })); } catch (e) {}
